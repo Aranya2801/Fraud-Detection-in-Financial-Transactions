@@ -1,24 +1,16 @@
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
 .env
-.env.local
-node_modules/
-.next/
-*.pkl
-*.joblib
-*.pt
-*.pth
-ml/registry/
-datasets/raw/
-datasets/processed/
-*.csv
-.coverage
-htmlcov/
 .pytest_cache/
-.terraform/
-*.tfstate
-*.tfvars
+.ruff_cache/
+.ipynb_checkpoints/
 .DS_Store
-results/
+
+# datasets come from Kaggle, see scripts/get_data.sh
+data/
+
+# raw model scores are large and can be regenerated; the tables built from them are committed
+results/*/scores/

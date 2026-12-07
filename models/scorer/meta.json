@@ -1,0 +1,14 @@
+{
+  "platt_a": 0.8297269344329834,
+  "platt_b": -0.08130917698144913,
+  "c_admin": 10.0,
+  "n_trees": 416,
+  "trained_on": "credit card, first 60% of transactions; Platt fitted on the next 20%",
+  "test": {
+    "auprc": 0.7925,
+    "roc_auc": 0.9782,
+    "precision@100": 0.59,
+    "recall@100": 0.7867,
+    "savings_bayes": 0.6068
+  }
+}

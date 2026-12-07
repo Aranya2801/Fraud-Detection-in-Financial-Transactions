@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraudlab"
+version = "1.0.0"
+description = "Fraud detection under class imbalance and drift: cost-sensitive evaluation on ULB credit card data and graph models on Elliptic"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Aranya Ghosh" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "imbalanced-learn>=0.12",
+  "xgboost>=2.0",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.110", "uvicorn>=0.27"]
+report = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "httpx>=0.27", "ruff>=0.4", "fastapi>=0.110", "matplotlib>=3.7"]
+
+[tool.setuptools]
+packages = ["fraudlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# markdown table rows are easier to read on one line
+"fraudlab/analyze_*.py" = ["E501"]
